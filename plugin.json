@@ -7,7 +7,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Haravan",
-        "shortDescription": "Sales and stock insights from Haravan",
+        "shortDescription": "Sales and stock from Haravan",
         "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, or add to an order's note: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or adjust stock.",
         "developerName": "Haravan",
         "category": "Business & Operations",
