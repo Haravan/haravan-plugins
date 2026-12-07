@@ -32,7 +32,7 @@ The plugin turns Haravan shop data into sales and profit reports, channel and pr
 ## What you get
 
 - **Haravan MCP server** (`https://mcp-plugins.haravan.app/mcp`): read tools `search_orders`, `get_order`, `analyze_sales`, `analyze_customer_rfm`, `list_low_stock`, `get_inventory_balances`, `list_inventory_transfers`, `get_inventory_transfer`, `list_locations`, `list_staff`, `list_customer_segments`, `get_customer_segment`, `list_segment_customers`, `get_segment_condition_options`, `list_districts`, `count_segment_matches`, and actions `preview_confirm_orders`, `preview_close_orders`, `preview_reopen_orders`, `preview_add_order_tags`, `preview_remove_order_tags`, `preview_assign_orders`, `preview_add_order_note`, `preview_create_inventory_transfer`, `preview_receive_inventory_transfer`, `preview_create_customer_segment` (each shows a confirmation card; the change is applied only from the card)
-- **`haravan-api-workflow` skill**: guides the agent through sales and stock reports, order lists, stock transfers, customer RFM and segments, order, transfer and segment actions, pagination and timezones
+- **`haravan-api-workflow` skill**: maps merchant wording (doanh thu, hàng sắp hết, khách quen…) to the right tools, fills in defaults for vague questions, shapes the answer, and gives recipes for sales reports, restocking between branches, late orders and campaign audiences
 
 ## Repository layout
 

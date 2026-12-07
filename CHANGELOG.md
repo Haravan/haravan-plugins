@@ -7,7 +7,8 @@
 - Each action shows a confirmation card; the change is applied only when the user presses Confirm on the card, never by the model.
 - Customer results carry only ids and names: phone numbers, emails and addresses are never returned.
 - The app also requests `com.write_inventories` and `com_api`; existing connections must reconnect.
-- Updated the `haravan-api-workflow` skill, README, manifest descriptions and OpenAI review test cases.
+- Rewrote the `haravan-api-workflow` skill: instead of repeating the tool descriptions it now maps merchant wording to metrics and filters, sets defaults for vague periods, says how to present answers, and adds step-by-step recipes in `references/recipes.md`.
+- Updated the README, manifest descriptions and OpenAI review test cases.
 
 ## 1.1.4
 
