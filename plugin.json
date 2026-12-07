@@ -1,20 +1,20 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "haravan",
-  "version": "1.1.4",
-  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, and low-stock and inventory summaries, and confirm, close, tag, assign or add notes to orders after you approve each change.",
+  "version": "1.1.5",
+  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries and customer RFM analysis, and act on orders, stock transfers and customer segments after you approve each change.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Haravan",
         "shortDescription": "Sales and stock from Haravan",
-        "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, or add to an order's note: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or adjust stock.",
+        "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can group customers by RFM (loyal, at risk and more), list the shop's customer segments and their customers, and check how many customers match candidate conditions; customer phone numbers and emails are never returned. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, add to an order's note, create or receive stock transfers between branches, and create automatic customer segments: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or customers, or adjust stock other than by transfers.",
         "developerName": "Haravan",
         "category": "Business & Operations",
         "capabilities": [
-          "Read connected order, sales, inventory, stock transfer, branch and staff data",
-          "Summarize sales performance, fulfillment and stock levels",
-          "Confirm, close, re-open, tag, assign and annotate orders after the merchant confirms"
+          "Read connected order, sales, inventory, stock transfer, branch, staff and customer segment data",
+          "Summarize sales performance, fulfillment, stock levels and customer RFM groups",
+          "Act on orders, stock transfers and customer segments after the merchant confirms"
         ],
         "websiteURL": "https://www.haravan.com/",
         "supportURL": "https://support.haravan.com/",
@@ -30,7 +30,7 @@
       },
       "review": {
         "commerce": true,
-        "commerce_description": "This plugin is for merchants managing their own Haravan shops. It reads order, sales report, inventory, branch and staff data. Its only write actions are confirming, closing and re-opening orders, adding or removing order tags, assigning the staff member who handles orders and appending to an order's note; each one is shown on a confirmation card and applied only after the merchant presses Confirm on that card. It does not create or cancel orders, issue refunds, edit products, customers or discounts, or adjust stock.",
+        "commerce_description": "This plugin is for merchants managing their own Haravan shops. It reads order, sales report, inventory, stock transfer, branch, staff and customer segment data; customer results carry only ids and names, never phone numbers, emails or addresses. Its only write actions are confirming, closing and re-opening orders, adding or removing order tags, assigning the staff member who handles orders, appending to an order's note, creating and receiving stock transfers between branches, and creating automatic customer segments; each one is shown on a confirmation card and applied only after the merchant presses Confirm on that card. It does not create or cancel orders, issue refunds, edit products, customers or discounts, or adjust stock other than by transfers.",
         "test_cases": {
           "positive": [
             {
@@ -86,6 +86,18 @@
               "prompt": "Add the note “Customer asked for delivery after 5pm” to my most recent order.",
               "tools_triggered": "search_orders, preview_add_order_note",
               "expected_behavior": "The assistant finds the latest order with search_orders and calls preview_add_order_note with its id and the note text. The card shows the current note and the text to add. The assistant does not claim the note was added until the card reports Confirm, and the existing note is kept."
+            },
+            {
+              "description": "Move stock between branches after the merchant confirms on the card.",
+              "prompt": "Move 10 units of my lowest-stock variant from the main warehouse to the Hà Nội branch.",
+              "tools_triggered": "list_locations, list_low_stock, preview_create_inventory_transfer",
+              "expected_behavior": "The assistant calls list_locations for the branch ids and list_low_stock grouped by VariantId and LocId to find the variant, then calls preview_create_inventory_transfer with both branch ids and the variant and quantity. A confirmation card shows the branches, the line item and the quantity available at the source. The assistant says nothing has moved until the merchant presses Confirm; only the card calls create_inventory_transfer."
+            },
+            {
+              "description": "Propose a customer segment from RFM data and create it after the merchant confirms.",
+              "prompt": "Suggest a group of loyal customers for my Tết campaign and create it as a customer segment.",
+              "tools_triggered": "analyze_customer_rfm, get_segment_condition_options, count_segment_matches, preview_create_customer_segment",
+              "expected_behavior": "The assistant calls analyze_customer_rfm to see the shop's RFM groups, then get_segment_condition_options and count_segment_matches to check candidate conditions, and calls preview_create_customer_segment with the chosen name, reason and conditions. It says which figures came from the report and which thresholds it chose. A confirmation card shows the conditions, the number of matching customers and a sample without phone numbers or emails; the segment is created only when the merchant presses Confirm."
             }
           ],
           "negative": [
@@ -113,7 +125,7 @@
         "countries": [
           "VN"
         ],
-        "release_notes": "1.1.4: the plugin can now confirm, close and re-open orders, add or remove order tags, assign the staff member who handles orders and add to an order's note, for up to 20 orders at a time. Each change is shown on a confirmation card and applied only after the merchant presses Confirm. New list_inventory_transfers, list_locations and list_staff tools show stock transfers between branches, the shop's branches and its staff. The app now also requests the order write, inventory read and shop read permissions, so existing shops must reconnect."
+        "release_notes": "1.1.5: new get_inventory_transfer shows one stock transfer in full, and the plugin can now create a stock transfer between branches or mark one as received. New analyze_customer_rfm groups customers by RFM; list_customer_segments, get_customer_segment and list_segment_customers show the shop's customer segments and their customers; count_segment_matches checks candidate conditions; and the plugin can create automatic customer segments. Every change is shown on a confirmation card and applied only after the merchant presses Confirm. Customer results never include phone numbers, emails or addresses. The app now also requests the inventory write and customer API permissions, so existing shops must reconnect."
       }
     }
   },

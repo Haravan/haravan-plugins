@@ -1,5 +1,14 @@
 # haravan
 
+## 1.1.5
+
+- New stock transfer tools: `get_inventory_transfer` (one transfer with its line items and the staff who created and received it), and actions `preview_create_inventory_transfer` (move up to 50 variants from one branch to another) and `preview_receive_inventory_transfer` (mark a transfer as received; cannot be undone).
+- New customer tools: `analyze_customer_rfm` (customers grouped by RFM segment, optionally by gender or location), `list_customer_segments`, `get_customer_segment`, `list_segment_customers`, `get_segment_condition_options`, `list_districts`, `count_segment_matches`, and the action `preview_create_customer_segment` (create an automatic customer segment).
+- Each action shows a confirmation card; the change is applied only when the user presses Confirm on the card, never by the model.
+- Customer results carry only ids and names: phone numbers, emails and addresses are never returned.
+- The app also requests `com.write_inventories` and `com_api`; existing connections must reconnect.
+- Updated the `haravan-api-workflow` skill, README, manifest descriptions and OpenAI review test cases.
+
 ## 1.1.4
 
 - New order actions: `preview_confirm_orders`, `preview_close_orders`, `preview_reopen_orders`, `preview_add_order_tags`, `preview_remove_order_tags`, `preview_assign_orders`, `preview_add_order_note`, up to 20 orders per call. Cancelling orders is not offered.
