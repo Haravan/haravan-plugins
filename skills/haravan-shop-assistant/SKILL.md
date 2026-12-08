@@ -1,5 +1,5 @@
 ---
-name: haravan-api-workflow
+name: haravan-shop-assistant
 description: Use when a merchant asks about their connected Haravan shop in business terms (doanh thu, lãi, đơn hàng, tồn kho, hàng sắp hết, chuyển kho, khách quen, nhóm khách, chiến dịch) or wants to act on orders, stock transfers or customer segments. Turns vague shop questions into the right Haravan tool calls, fills in the conventions the merchant left out, and answers like a shop analyst with figures, comparisons and a suggested next step.
 ---
 
