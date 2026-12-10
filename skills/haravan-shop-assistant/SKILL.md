@@ -1,6 +1,6 @@
 ---
 name: haravan-shop-assistant
-description: Use when a merchant asks about their connected Haravan shop in business terms (doanh thu, lãi, đơn hàng, tồn kho, hàng sắp hết, chuyển kho, khách quen, nhóm khách, chiến dịch, hội thoại, khách hỏi gì) or wants to act on orders, stock transfers or customer segments. Turns vague shop questions into the right Haravan tool calls, fills in the conventions the merchant left out, and answers like a shop analyst with figures, comparisons and a suggested next step.
+description: Use when a merchant asks about their connected Haravan shop in business terms (doanh thu, lãi, đơn hàng, tồn kho, hàng sắp hết, chuyển kho, khách quen, nhóm khách, chiến dịch, hội thoại, tin nhắn, khách hỏi gì hay trao đổi gì với shop) or wants to act on orders, stock transfers or customer segments. Turns vague shop questions into the right Haravan tool calls, fills in the conventions the merchant left out, and answers like a shop analyst with figures, comparisons and a suggested next step.
 ---
 
 # Answer Haravan shop questions like a shop analyst
