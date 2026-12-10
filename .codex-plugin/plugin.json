@@ -1,7 +1,7 @@
 {
   "name": "haravan",
-  "version": "1.1.5",
-  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries and customer RFM analysis, and act on orders, stock transfers and customer segments after you approve each change.",
+  "version": "1.1.6",
+  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries, customer RFM analysis and customer chat insights, and act on orders, stock transfers and customer segments after you approve each change.",
   "author": {
     "name": "Haravan"
   },
@@ -19,12 +19,12 @@
   "interface": {
     "displayName": "Haravan",
     "shortDescription": "Sales and stock from Haravan",
-    "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can group customers by RFM (loyal, at risk and more), list the shop's customer segments and their customers, and check how many customers match candidate conditions; customer phone numbers and emails are never returned. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, add to an order's note, create or receive stock transfers between branches, and create automatic customer segments: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or customers, or adjust stock other than by transfers.",
+    "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can group customers by RFM (loyal, at risk and more), list the shop's customer segments and their customers, and check how many customers match candidate conditions; customer phone numbers and emails are never returned. It can read recent customer chat conversations from the shop's connected chat pages to show which products and promotions customers ask about, their common questions and objections, and how the AI assistant and staff answered; customer names, phone numbers and emails are not included. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, add to an order's note, create or receive stock transfers between branches, and create automatic customer segments: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or customers, or adjust stock other than by transfers.",
     "developerName": "Haravan",
     "category": "Business & Operations",
     "capabilities": [
-      "Read connected order, sales, inventory, stock transfer, branch, staff and customer segment data",
-      "Summarize sales performance, fulfillment, stock levels and customer RFM groups",
+      "Read connected order, sales, inventory, stock transfer, branch, staff, customer segment and customer chat data",
+      "Summarize sales performance, fulfillment, stock levels, customer RFM groups and customer chat topics",
       "Act on orders, stock transfers and customer segments after the merchant confirms"
     ],
     "websiteURL": "https://www.haravan.com/",

@@ -1,19 +1,19 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "haravan",
-  "version": "1.1.5",
-  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries and customer RFM analysis, and act on orders, stock transfers and customer segments after you approve each change.",
+  "version": "1.1.6",
+  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries, customer RFM analysis and customer chat insights, and act on orders, stock transfers and customer segments after you approve each change.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Haravan",
         "shortDescription": "Sales and stock from Haravan",
-        "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can group customers by RFM (loyal, at risk and more), list the shop's customer segments and their customers, and check how many customers match candidate conditions; customer phone numbers and emails are never returned. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, add to an order's note, create or receive stock transfers between branches, and create automatic customer segments: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or customers, or adjust stock other than by transfers.",
+        "longDescription": "Haravan for ChatGPT helps authorized merchants understand sales and stock and manage orders in their connected shop. Ask for net sales, profit or quantity sold over a period, compare this week with the previous week, see a day-by-day trend, break sales down by channel, product, branch or province, find orders created yesterday that are still unfulfilled, see which products are about to run out, check stock on hand by branch, or review stock transfers between branches. Sales and stock figures come from Haravan Reports; order lists come from the shop's orders. Reports state the requested date range and the metrics used, and are limited by the shop's permissions and available data. It can group customers by RFM (loyal, at risk and more), list the shop's customer segments and their customers, and check how many customers match candidate conditions; customer phone numbers and emails are never returned. It can read recent customer chat conversations from the shop's connected chat pages to show which products and promotions customers ask about, their common questions and objections, and how the AI assistant and staff answered; customer names, phone numbers and emails are not included. It can also confirm, close or re-open orders, add or remove order tags, assign the staff member who handles orders, add to an order's note, create or receive stock transfers between branches, and create automatic customer segments: every change is first shown on a confirmation card and runs only after the merchant presses Confirm. It does not create or cancel orders, issue refunds, edit products or customers, or adjust stock other than by transfers.",
         "developerName": "Haravan",
         "category": "Business & Operations",
         "capabilities": [
-          "Read connected order, sales, inventory, stock transfer, branch, staff and customer segment data",
-          "Summarize sales performance, fulfillment, stock levels and customer RFM groups",
+          "Read connected order, sales, inventory, stock transfer, branch, staff, customer segment and customer chat data",
+          "Summarize sales performance, fulfillment, stock levels, customer RFM groups and customer chat topics",
           "Act on orders, stock transfers and customer segments after the merchant confirms"
         ],
         "websiteURL": "https://www.haravan.com/",
@@ -30,7 +30,7 @@
       },
       "review": {
         "commerce": true,
-        "commerce_description": "This plugin is for merchants managing their own Haravan shops. It reads order, sales report, inventory, stock transfer, branch, staff and customer segment data; customer results carry only ids and names, never phone numbers, emails or addresses. Its only write actions are confirming, closing and re-opening orders, adding or removing order tags, assigning the staff member who handles orders, appending to an order's note, creating and receiving stock transfers between branches, and creating automatic customer segments; each one is shown on a confirmation card and applied only after the merchant presses Confirm on that card. It does not create or cancel orders, issue refunds, edit products, customers or discounts, or adjust stock other than by transfers.",
+        "commerce_description": "This plugin is for merchants managing their own Haravan shops. It reads order, sales report, inventory, stock transfer, branch, staff, customer segment and customer chat conversation data; customer results carry only ids and names, chat results carry no customer names, never phone numbers, emails or addresses. Its only write actions are confirming, closing and re-opening orders, adding or removing order tags, assigning the staff member who handles orders, appending to an order's note, creating and receiving stock transfers between branches, and creating automatic customer segments; each one is shown on a confirmation card and applied only after the merchant presses Confirm on that card. It does not create or cancel orders, issue refunds, edit products, customers or discounts, or adjust stock other than by transfers.",
         "test_cases": {
           "positive": [
             {
@@ -98,6 +98,12 @@
               "prompt": "Suggest a group of loyal customers for my Tết campaign and create it as a customer segment.",
               "tools_triggered": "analyze_customer_rfm, get_segment_condition_options, count_segment_matches, preview_create_customer_segment",
               "expected_behavior": "The assistant calls analyze_customer_rfm to see the shop's RFM groups, then get_segment_condition_options and count_segment_matches to check candidate conditions, and calls preview_create_customer_segment with the chosen name, reason and conditions. It says which figures came from the report and which thresholds it chose. A confirmation card shows the conditions, the number of matching customers and a sample without phone numbers or emails; the segment is created only when the merchant presses Confirm."
+            },
+            {
+              "description": "Find which products and promotions customers asked about most in chat over the last 7 days.",
+              "prompt": "In the last 7 days, which products and promotions did customers ask about most in chat, and what questions keep coming up?",
+              "tools_triggered": "list_customer_conversations",
+              "expected_behavior": "The assistant calls list_customer_conversations for the last 7 days, follows next_cursor until it is null or 10 pages, counts each conversation once per product or promotion, and reports counts as a share of the conversations analysed with the date range. It quotes short excerpts with their conversation_id, does not repeat customer names or contact details, and does not claim revenue or conversion figures from chat text."
             }
           ],
           "negative": [
@@ -125,7 +131,7 @@
         "countries": [
           "VN"
         ],
-        "release_notes": "1.1.5: new get_inventory_transfer shows one stock transfer in full, and the plugin can now create a stock transfer between branches or mark one as received. New analyze_customer_rfm groups customers by RFM; list_customer_segments, get_customer_segment and list_segment_customers show the shop's customer segments and their customers; count_segment_matches checks candidate conditions; and the plugin can create automatic customer segments. Every change is shown on a confirmation card and applied only after the merchant presses Confirm. Customer results never include phone numbers, emails or addresses. The app now also requests the inventory write and customer API permissions, so existing shops must reconnect."
+        "release_notes": "1.1.6: new list_customer_conversations reads recent customer chats from the shop's connected chat pages (Facebook, Zalo, website), so the assistant can show which products and promotions customers ask about most, their common questions and objections, and where the AI assistant or staff left customers without an answer. Customer names, phone numbers and emails are never returned. The app now also requests the social API permission, so existing shops must reconnect."
       }
     }
   },
