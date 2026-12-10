@@ -1,7 +1,7 @@
 {
   "name": "haravan",
-  "version": "1.1.5",
-  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries and customer RFM analysis, and act on orders, stock transfers and customer segments after you approve each change.",
+  "version": "1.1.6",
+  "description": "Turn Haravan shop data into sales and profit reports, channel and product breakdowns, order lists, low-stock and inventory summaries, customer RFM analysis and customer chat insights, and act on orders, stock transfers and customer segments after you approve each change.",
   "mcpServers": {
     "haravan": { "httpUrl": "https://mcp-plugins.haravan.app/mcp" }
   }

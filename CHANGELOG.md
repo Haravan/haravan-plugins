@@ -1,5 +1,11 @@
 # haravan
 
+## 1.1.6
+
+- New read tool `list_customer_conversations`: cleaned customer chats from every connected chat page (Facebook, Zalo, website), at most 31 days per call. Customer names, phone numbers and emails are never returned.
+- The `haravan-shop-assistant` skill gains `references/conversations.md`: how to collect, code and report chat insights (most asked products and promotions, repeated questions, objections, bot gaps, busy hours, ads) and cross-check them with sales and stock.
+- The app also requests `social_api`; existing connections must reconnect.
+
 ## 1.1.5
 
 - New stock transfer tools: `get_inventory_transfer` (one transfer with its line items and the staff who created and received it), and actions `preview_create_inventory_transfer` (move up to 50 variants from one branch to another) and `preview_receive_inventory_transfer` (mark a transfer as received; cannot be undone).
